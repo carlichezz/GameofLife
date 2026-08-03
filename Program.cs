@@ -8,6 +8,7 @@ int simulacion = 0;
 
 Console.WriteLine($"Dado el tablero del tamano: {FILAS}x{COLUMNAS} escribe de la forma fila0,columna3;fila1,columna2;... en las celdas donde quieres poner las celulas vivas de tu tablero inicial, dado que es un tablero de {FILAS}x{COLUMNAS}, las filas van desde la 0 hasta la {FILAS-1} y columnas van desde la cero hasta la {COLUMNAS-1} porfavor no salirse del indice");
 string celulas_vivas = Console.ReadLine();
+// Innecesario escribir fila o columna
 
 int[][] resultado = celulas_vivas
     .Split(';')                                    
@@ -26,7 +27,6 @@ foreach (int[] vector in resultado)
     }
     tablero[fila,columna] = true;
 }
-
 
 void dibujar_tablero (bool[,] tablero1)
 {
@@ -48,10 +48,9 @@ void dibujar_tablero (bool[,] tablero1)
         Console.WriteLine();
     }
     Console.WriteLine();
+    System.Threading.Thread.Sleep(200);
+
 }
-
-
-
 
 int contador_de_vecinos (int fila, int columna, bool[,] tablero)
 {
@@ -192,13 +191,9 @@ void Play (bool[,]tablero_inicial)
     var lista_tableros = new List<bool[,]>();
     dibujar_tablero(tablero_inicial);   
     lista_tableros.Add((bool[,])tablero_inicial.Clone());               
-    System.Threading.Thread.Sleep(200);
-
     bool [,] tablero_actual = tablero_inicial; 
-
-    
-
-    while (true)
+    bool playing = true;
+    while (playing)
     {
         bool[,] tablero_nuevo = calcular_siguiente_generacion(tablero_actual);
         lista_tableros.Add((bool[,])tablero_nuevo.Clone());
@@ -208,12 +203,12 @@ void Play (bool[,]tablero_inicial)
         if (TodasMuertas(lista_tableros[len_lista_tableros - 1]))
         {
             Console.WriteLine("¡Lo sentimos todas las celulas murieron! ¡Game over!"); 
-            break;
+            playing = false;
         }
         if (TablerosIguales(lista_tableros[len_lista_tableros -1],lista_tableros[len_lista_tableros -2]))
         {
             Console.WriteLine("¡Lo sentimos entraste en un bucle! ¡Game over!"); 
-            break;
+            playing = false;
         }
         if (len_lista_tableros >= 4)
         {
@@ -221,7 +216,7 @@ void Play (bool[,]tablero_inicial)
                 TablerosIguales(lista_tableros[len_lista_tableros -2],lista_tableros[len_lista_tableros - 4]))
             {
                 Console.WriteLine("¡Lo sentimos entraste en un bucle! ¡Game over!");
-                break;
+                playing = false;
             }
         }
         if (len_lista_tableros >= 6)
@@ -231,13 +226,11 @@ void Play (bool[,]tablero_inicial)
                 TablerosIguales(lista_tableros[len_lista_tableros -3],lista_tableros[len_lista_tableros -6])) 
             {
                 Console.WriteLine("¡Lo sentimos entraste en un bucle! ¡Game over!"); 
-                break;
+                playing = false;
             }
         }
        
-        tablero_actual = tablero_nuevo;
-        System.Threading.Thread.Sleep(200);  
-        
+        tablero_actual = tablero_nuevo;     
     }
 } 
 Play(tablero);
